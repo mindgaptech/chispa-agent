@@ -18,7 +18,7 @@ Chispa Agent does not show a terminal, code, file names, or commands.
 
 ## Status
 
-Draft. The requirements and the mockups are complete. Build cycle 1 (M0) is in preparation.
+Build cycle 1 (M0) is done: `npm install && npm start`, then open http://127.0.0.1:4173 to replay a sample session. See [CYCLE_REPORT.md](CYCLE_REPORT.md).
 
 | Item | Location |
 |---|---|

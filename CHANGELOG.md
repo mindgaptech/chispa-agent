@@ -1,6 +1,12 @@
 # Changelog — Chispa Agent
 
 ## 2026-12-02
+- Change: Cycle 1 (M0) closed: CYCLE_REPORT.md; README status line.
+- Reason: Build cycle protocol, step 5 (close).
+- By: MindGap
+- Task: https://app.notion.com/p/42a7a33a46e8812ba47fc199badc1b05
+
+## 2026-12-02
 - Change: Cycle 1 (M0) QA: 33 screenshots in qa/screenshots/c1/, qa/c1-report.md, QA scripts; empty favicon link so the page makes no 404 request.
 - Reason: BUILD_CYCLE.md cycle 1 acceptance criteria; QA found one console error (favicon 404).
 - By: MindGap
