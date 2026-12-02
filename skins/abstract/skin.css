@@ -1,0 +1,129 @@
+/*
+ * Abstract skin for Chispa Agent. CC BY 4.0, Chispa Agent abstract skin, MindGap.
+ * Ported from mockups/index.html. Every selector starts with .skin-abstract (spec section 5.4).
+ * Colours come only from the tokens of skin.json (custom properties on the stage).
+ * The one literal colour is the initial value of the registered --hue properties.
+ */
+@property --hue { syntax: "<color>"; inherits: true; initial-value: #EB8F2C; }
+@property --hue-2 { syntax: "<color>"; inherits: true; initial-value: #CF6A00; }
+
+/* ---------- stage background and hue of each state ---------- */
+.skin-abstract {
+  --hue: var(--amber); --hue-2: var(--ember);
+  background:
+    radial-gradient(60% 42% at 50% 46%, color-mix(in srgb, var(--hue) 26%, transparent), transparent 70%),
+    radial-gradient(120% 60% at 50% 110%, rgba(176, 54, 127, 0.16), transparent 70%),
+    var(--night);
+  transition: --hue 0.6s ease, --hue-2 0.6s ease;
+}
+.skin-abstract .avatar { --hue: var(--amber); --hue-2: var(--ember); }
+.skin-abstract[data-mood="waits"], .skin-abstract [data-state="waits"] { --hue: var(--sky); --hue-2: var(--sky-deep); }
+.skin-abstract[data-mood="setback"], .skin-abstract [data-state="setback"] { --hue: var(--magenta); --hue-2: var(--magenta-deep); }
+.skin-abstract[data-mood="success"], .skin-abstract[data-mood="done"],
+.skin-abstract [data-state="success"], .skin-abstract [data-state="done"] { --hue: var(--leaf); --hue-2: var(--leaf-deep); }
+.skin-abstract[data-mood="idle"], .skin-abstract [data-state="idle"] { --hue: var(--rest); --hue-2: var(--rest-deep); }
+.skin-abstract[data-mood="thinks"], .skin-abstract[data-mood="acts"], .skin-abstract[data-mood="speaks"] { --hue: var(--amber); --hue-2: var(--ember); }
+
+/* ---------- the avatar and its state layers ---------- */
+.skin-abstract .avatar { animation: arrive 0.5s cubic-bezier(.3, 1.5, .5, 1); }
+.skin-abstract .avatar .state-layer { transition: opacity 0.3s ease-in-out; }
+.skin-abstract .avatar .state-layer.in, .skin-abstract .avatar .state-layer.out { opacity: 0; }
+.skin-abstract .avatar .state-layer svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+/* spark parts */
+.skin-abstract .state-layer .c1 { stop-color: var(--glint); }
+.skin-abstract .state-layer .c2 { stop-color: var(--hue); }
+.skin-abstract .state-layer .c3 { stop-color: var(--hue-2); }
+.skin-abstract .state-layer .g1 { stop-color: var(--hue); stop-opacity: 0.55; }
+.skin-abstract .state-layer .g2 { stop-color: var(--hue); stop-opacity: 0; }
+.skin-abstract .state-layer .ring { fill: none; stroke: var(--cream); stroke-opacity: 0.14; stroke-width: 1.5; }
+.skin-abstract .state-layer .mote { fill: var(--cream); }
+.skin-abstract .state-layer .centre { fill: var(--glint); }
+.skin-abstract .state-layer .eye { fill: var(--night); }
+.skin-abstract .state-layer .glint { fill: var(--glint); }
+.skin-abstract .state-layer .line { fill: none; stroke: var(--night); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.skin-abstract .state-layer .mouth { fill: var(--night); }
+.skin-abstract .state-layer .ray { stroke: var(--hue); stroke-width: 6; stroke-linecap: round; }
+.skin-abstract .state-layer .pulse { fill: none; stroke: var(--hue); stroke-width: 3; opacity: 0; }
+.skin-abstract .state-layer .dot { fill: var(--cream); animation: dot 1.2s ease-in-out infinite; }
+.skin-abstract .state-layer .dot.d2 { animation-delay: 0.15s; }
+.skin-abstract .state-layer .dot.d3 { animation-delay: 0.3s; }
+
+.skin-abstract .state-layer .body, .skin-abstract .state-layer .orbit, .skin-abstract .state-layer .eyes,
+.skin-abstract .state-layer .rays, .skin-abstract .state-layer .mouth, .skin-abstract .state-layer .pulse {
+  transform-box: view-box; transform-origin: 0 0;
+}
+.skin-abstract .state-layer .body { animation: bob 4s ease-in-out infinite; transition: opacity 0.5s; }
+.skin-abstract .state-layer .orbit.a { animation: spin 14s linear infinite; }
+.skin-abstract .state-layer .orbit.b { animation: spin 22s linear infinite reverse; }
+.skin-abstract .state-layer .eyes { transition: transform 0.35s ease; }
+.skin-abstract .state-layer .eyes .open { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+
+/* idle: sleepy arcs, slow breath */
+.skin-abstract .state-layer[data-state="idle"] .body { animation: breathe 6s ease-in-out infinite; opacity: 0.7; }
+.skin-abstract .state-layer[data-state="idle"] .orbit { animation-duration: 60s; }
+/* thinks */
+.skin-abstract .state-layer[data-state="thinks"] .eyes { transform: translate(5px, -12px); }
+.skin-abstract .state-layer[data-state="thinks"] .orbit.a { animation-duration: 3.2s; }
+.skin-abstract .state-layer[data-state="thinks"] .orbit.b { animation-duration: 5s; }
+/* acts */
+.skin-abstract .state-layer[data-state="acts"] .body { animation: work 1.1s ease-in-out infinite; }
+.skin-abstract .state-layer[data-state="acts"] .eyes { transform: translate(13px, 9px); }
+/* speaks */
+.skin-abstract .state-layer[data-state="speaks"] .mouth { animation: talk 0.42s ease-in-out infinite; }
+.skin-abstract .state-layer[data-state="speaks"] .eyes { transform: translate(0, -5px); }
+/* waits */
+.skin-abstract .state-layer[data-state="waits"] .body { animation: none; }
+.skin-abstract .state-layer[data-state="waits"] .pulse { animation: pulse 2.4s ease-out infinite; }
+.skin-abstract .state-layer[data-state="waits"] .pulse.p2 { animation-delay: 1.2s; }
+/* success */
+.skin-abstract .state-layer[data-state="success"] .body { animation: hop 0.9s cubic-bezier(.3, 1.6, .5, 1) infinite; }
+.skin-abstract .state-layer[data-state="success"] .rays { animation: spin 9s linear infinite; }
+/* setback */
+.skin-abstract .state-layer[data-state="setback"] .body { animation: droop 2.6s ease-in-out infinite; }
+.skin-abstract .state-layer[data-state="setback"] .orbit { animation-play-state: paused; opacity: 0.4; }
+/* done */
+.skin-abstract .state-layer[data-state="done"] .body { animation: breathe 5s ease-in-out infinite; }
+
+@keyframes arrive { from { opacity: 0; transform: scale(0.3); } }
+@keyframes bob { 50% { transform: translateY(-7px); } }
+@keyframes breathe { 50% { transform: scale(1.035); } }
+@keyframes work { 0%, 100% { transform: rotate(5deg) translate(4px, 3px); } 50% { transform: rotate(9deg) translate(9px, 8px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-22px) scale(1.05, 0.97); } }
+@keyframes droop { 0%, 100% { transform: rotate(-9deg) translateY(12px); } 50% { transform: rotate(-6deg) translateY(16px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes talk { 0%, 100% { transform: translate(0, 34px) scale(1, 0.35); } 50% { transform: translate(0, 34px) scale(1, 1); } }
+@keyframes pulse { 0% { transform: scale(0.75); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes dot { 50% { opacity: 0.35; } }
+@keyframes twinkle { 50% { transform: scale(1.4); } }
+
+/* ---------- the object disc ---------- */
+.skin-abstract .prop {
+  position: absolute; right: -4%; bottom: 2%; width: 40%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; color: var(--night); background: var(--cream);
+  box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--cream) 18%, transparent), 0 0.9em 2.2em rgba(0, 0, 0, 0.45);
+  transform: scale(0); transition: transform 0.2s ease-in;
+}
+.skin-abstract .prop.show { transform: scale(1); transition: transform 0.45s cubic-bezier(.3, 1.5, .5, 1); }
+.skin-abstract .prop .obj { width: 100%; height: 100%; display: grid; place-items: center; }
+.skin-abstract .prop .obj svg { width: 58%; height: 58%; display: block; }
+
+/* ---------- the helper stars ---------- */
+.skin-abstract .more i {
+  display: block; width: 1.3cqh; height: 1.3cqh; background: var(--amber);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.skin-abstract .more[data-focus="helper"] i:first-child { animation: twinkle 1.2s ease-in-out infinite; }
+
+/* ---------- reduced motion: no animation, no transition, one still pose for each state ---------- */
+.skin-abstract[data-motion="reduced"], .skin-abstract[data-motion="reduced"] * {
+  animation: none !important; transition: none !important;
+}
+.skin-abstract[data-motion="reduced"] .state-layer[data-state="acts"] .body { transform: rotate(5deg) translate(4px, 3px); }
+.skin-abstract[data-motion="reduced"] .state-layer[data-state="speaks"] .mouth { transform: translate(0, 34px) scale(1, 1); }
+.skin-abstract[data-motion="reduced"] .state-layer[data-state="waits"] .pulse { transform: scale(1.1); opacity: 0.45; }
+.skin-abstract[data-motion="reduced"] .state-layer[data-state="waits"] .pulse.p2 { transform: scale(1.35); opacity: 0.25; }
+.skin-abstract[data-motion="reduced"] .state-layer[data-state="success"] .body { transform: translateY(-10px); }
+.skin-abstract[data-motion="reduced"] .state-layer[data-state="setback"] .body { transform: rotate(-9deg) translateY(12px); }
+.skin-abstract[data-motion="reduced"] .more[data-focus="helper"] i:first-child { transform: scale(1.4); }

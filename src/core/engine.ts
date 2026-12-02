@@ -53,8 +53,8 @@ export const STATE_CAPTIONS: Readonly<Record<Exclude<AvatarState, "acts" | "idle
   speaks: "Says something",
   waits: "Waits for a person",
   success: "A step is done",
-  setback: "Something went wrong. It tries again",
-  done: "All done",
+  setback: "That did not work. Tries again.",
+  done: "The work is done",
 };
 
 export interface AgentView {

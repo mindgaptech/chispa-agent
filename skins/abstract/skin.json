@@ -1,0 +1,29 @@
+{
+  "name": "abstract",
+  "version": 1,
+  "licence": "CC-BY-4.0",
+  "credit": "Chispa Agent abstract skin, MindGap",
+  "viewBox": "-160 -160 320 320",
+  "states": {
+    "idle": "states/idle.svg", "thinks": "states/thinks.svg", "acts": "states/acts.svg",
+    "speaks": "states/speaks.svg", "waits": "states/waits.svg", "success": "states/success.svg",
+    "setback": "states/setback.svg", "done": "states/done.svg"
+  },
+  "objects": {
+    "read": "objects/read.svg", "look": "objects/look.svg", "browse": "objects/browse.svg",
+    "write": "objects/write.svg", "run": "objects/run.svg", "check": "objects/check.svg",
+    "delegate": "objects/delegate.svg", "plan": "objects/plan.svg",
+    "ask_human": "objects/ask_human.svg", "tool": "objects/tool.svg"
+  },
+  "stateObjects": { "waits": "ask_human", "setback": "retry", "done": "done" },
+  "marks": { "retry": "objects/retry.svg", "done": "objects/done.svg" },
+  "colours": {
+    "night": "#0B0F14", "night2": "#121923", "cream": "#E9E3D7", "dust": "#A79F92",
+    "line": "rgba(233,227,215,0.16)", "glint": "#FFF4DA",
+    "amber": "#EB8F2C", "ember": "#CF6A00",
+    "sky": "#5FA8D3", "skyDeep": "#2F6E96",
+    "magenta": "#B0367F", "magentaDeep": "#7A1F55",
+    "leaf": "#8CC56B", "leafDeep": "#4E8A32",
+    "rest": "#9A7B52", "restDeep": "#6B5334"
+  }
+}

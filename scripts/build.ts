@@ -17,6 +17,17 @@ export const COPY_LIST: CopyRule[] = [
   { dir: "skins", match: /./, recursive: true },
   { dir: "samples", match: /\.jsonl$/, recursive: false },
 ];
+/**
+ * Fonts (SIL OFL 1.1): from the approved dev dependencies to dist/renderer/fonts/.
+ * Only the latin and latin-ext files with the variable axes are copied, plus each licence text.
+ */
+export const FONT_FILES: ReadonlyArray<{ pkg: string; files: string[] }> = [
+  {
+    pkg: "bricolage-grotesque",
+    files: ["bricolage-grotesque-latin-opsz-normal.woff2", "bricolage-grotesque-latin-ext-opsz-normal.woff2"],
+  },
+  { pkg: "figtree", files: ["figtree-latin-wght-normal.woff2", "figtree-latin-ext-wght-normal.woff2"] },
+];
 /** Single files. */
 export const COPY_FILES = ["chispa.config.json"];
 
@@ -56,6 +67,11 @@ for (const rule of COPY_LIST) {
   // src/renderer files go to the top of dist/renderer; skins/ and samples/ keep their folder name.
   const prefix = rule.dir === "src/renderer" ? "" : rule.dir;
   walk(base, rule, base, prefix);
+}
+for (const { pkg, files } of FONT_FILES) {
+  const base = join(root, "node_modules", "@fontsource-variable", pkg);
+  for (const f of files) copyTo(join(base, "files", f), join("fonts", f));
+  copyTo(join(base, "LICENSE"), join("fonts", `${pkg}-LICENSE.txt`));
 }
 for (const f of COPY_FILES) copyTo(join(root, f), f);
 console.log("built dist/renderer");

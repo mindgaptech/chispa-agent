@@ -47,6 +47,23 @@ export function resolveRequestPath(root: string, rawUrl: string): string | null 
   return full;
 }
 
+/** A session name: letters, digits, `_` and `-`. Never a path. */
+export const SESSION_NAME = /^[a-z0-9_-]{1,64}$/;
+
+/**
+ * Map `/session/<name>` to `<root>/samples/<name>.jsonl`.
+ * Returns null when the URL is not a session URL or the name is not valid, so the caller can
+ * answer 404. The renderer sends a name and the server decides the file.
+ */
+export function resolveSessionPath(root: string, rawUrl: string): string | null {
+  const pathPart = rawUrl.split("?")[0]!.split("#")[0]!;
+  const m = /^\/session\/([^/]*)$/.exec(pathPart);
+  if (!m) return null;
+  const name = m[1]!;
+  if (!SESSION_NAME.test(name)) return null;
+  return join(root, "samples", `${name}.jsonl`);
+}
+
 /** Create the server (not started). */
 export function createStaticServer(rootDir: string): Server {
   const root = resolve(rootDir);
@@ -55,8 +72,10 @@ export function createStaticServer(rootDir: string): Server {
       const send = (status: number, body: string) =>
         res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" }).end(body);
       if (req.method !== "GET" && req.method !== "HEAD") return send(405, "Method not allowed");
-      const file = resolveRequestPath(root, req.url ?? "/");
-      if (!file) return send(400, "Bad request");
+      const url = req.url ?? "/";
+      const isSession = url.split("?")[0]!.startsWith("/session/");
+      const file = isSession ? resolveSessionPath(root, url) : resolveRequestPath(root, url);
+      if (!file) return isSession ? send(404, "Not found") : send(400, "Bad request");
       try {
         if (!(await stat(file)).isFile()) return send(404, "Not found");
         const data = await readFile(file);
