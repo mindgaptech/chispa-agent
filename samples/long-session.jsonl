@@ -1,0 +1,77 @@
+{"t":0,"agent":"Builder","kind":"start"}
+{"t":8058,"agent":"Builder","kind":"think"}
+{"t":16090,"agent":"Builder","kind":"act","action":"plan","count":{"steps":12},"result":"ok"}
+{"t":19899,"agent":"Builder","kind":"act","action":"read","label":"Family notes","count":{"lines":30},"result":"ok"}
+{"t":59176,"agent":"Builder","kind":"act","action":"look","label":"Party photos","count":{"lines":180},"result":"ok"}
+{"t":87246,"agent":"Builder","kind":"act","action":"browse","label":"Menu ideas","count":{"lines":47},"result":"ok"}
+{"t":108578,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":600419,"agent":"Builder","kind":"think"}
+{"t":607728,"agent":"Builder","kind":"act","action":"write","label":"Music list","count":{"lines":193},"result":"ok"}
+{"t":635909,"agent":"Builder","kind":"act","action":"run","label":"Menu ideas","count":{"lines":138},"result":"ok"}
+{"t":664007,"agent":"Builder","kind":"act","action":"check","label":"Party photos","count":{"lines":75},"result":"ok"}
+{"t":684004,"agent":"Builder","kind":"say","text":"Ana likes sunflowers and salsa music."}
+{"t":688657,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":1202969,"agent":"Builder","kind":"think"}
+{"t":1211365,"agent":"Builder","kind":"act","action":"tool","label":"Party photos","count":{"lines":187},"result":"ok"}
+{"t":1222543,"agent":"Builder","kind":"act","action":"read","label":"Party photos","count":{"lines":144},"result":"ok"}
+{"t":1227699,"agent":"Builder","kind":"act","action":"look","label":"Family notes","count":{"lines":191},"result":"ok"}
+{"t":1262188,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":1802708,"agent":"Builder","kind":"think"}
+{"t":1811272,"agent":"Builder","kind":"act","action":"browse","label":"Guest list","count":{"lines":140},"result":"ok"}
+{"t":1846548,"agent":"Builder","kind":"act","action":"write","label":"Guest list","count":{"lines":122},"result":"ok"}
+{"t":1877786,"agent":"Builder","kind":"act","action":"run","label":"Party photos","count":{"lines":40},"result":"ok"}
+{"t":1915102,"agent":"Builder","kind":"act","action":"check","result":"fail"}
+{"t":1920097,"agent":"Builder","kind":"verdict","result":"fail"}
+{"t":1925188,"agent":"Builder","kind":"think"}
+{"t":1932370,"agent":"Builder","kind":"act","action":"write","label":"Invitation","count":{"lines":6},"result":"ok"}
+{"t":1934783,"agent":"Builder","kind":"act","action":"check","result":"ok"}
+{"t":1941317,"agent":"Builder","kind":"verdict","result":"ok"}
+{"t":1946572,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":2400239,"agent":"Builder","kind":"think"}
+{"t":2403069,"agent":"Builder","kind":"act","action":"check","label":"Music list","count":{"lines":63},"result":"ok"}
+{"t":2409776,"agent":"Builder","kind":"act","action":"tool","label":"Family notes","count":{"lines":54},"result":"ok"}
+{"t":2429677,"agent":"Builder","kind":"act","action":"read","label":"Music list","count":{"lines":13},"result":"ok"}
+{"t":2438119,"agent":"Builder","kind":"say","text":"The page will be warm and simple."}
+{"t":2449428,"agent":"Builder","kind":"act","to":"Photo helper","action":"delegate","label":"Photo helper","result":"ok"}
+{"t":2450031,"agent":"Photo helper","kind":"start","parent":"Builder"}
+{"t":2456418,"agent":"Photo helper","kind":"act","action":"browse","result":"ok"}
+{"t":2481839,"agent":"Photo helper","kind":"act","action":"write","label":"Party photos","result":"ok"}
+{"t":2494240,"agent":"Photo helper","kind":"end","result":"ok"}
+{"t":2498639,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":3000157,"agent":"Builder","kind":"think"}
+{"t":3009056,"agent":"Builder","kind":"act","action":"look","label":"Invitation","count":{"lines":87},"result":"ok"}
+{"t":3013808,"agent":"Builder","kind":"act","action":"browse","label":"Guest list","count":{"lines":43},"result":"ok"}
+{"t":3033021,"agent":"Builder","kind":"act","action":"write","label":"Family notes","count":{"lines":132},"result":"ok"}
+{"t":3059307,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":3602793,"agent":"Builder","kind":"think"}
+{"t":3610449,"agent":"Builder","kind":"act","action":"run","label":"Guest list","count":{"lines":27},"result":"ok"}
+{"t":3642486,"agent":"Builder","kind":"act","action":"check","label":"Invitation","count":{"lines":7},"result":"ok"}
+{"t":3670191,"agent":"Builder","kind":"act","action":"ask_human","result":"none"}
+{"t":3685742,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":4201279,"agent":"Builder","kind":"think"}
+{"t":4204076,"agent":"Builder","kind":"act","action":"tool","label":"Music list","count":{"lines":80},"result":"ok"}
+{"t":4242266,"agent":"Builder","kind":"act","action":"read","label":"Family notes","count":{"lines":197},"result":"ok"}
+{"t":4264880,"agent":"Builder","kind":"say","text":"Almost there, one more step."}
+{"t":4275788,"agent":"Builder","kind":"ask_human"}
+{"t":4286084,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":4802423,"agent":"Builder","kind":"think"}
+{"t":4807053,"agent":"Builder","kind":"act","action":"look","label":"Invitation","count":{"lines":194},"result":"ok"}
+{"t":4829576,"agent":"Builder","kind":"act","action":"browse","label":"Family notes","count":{"lines":72},"result":"ok"}
+{"t":4853616,"agent":"Builder","kind":"act","action":"write","label":"Menu ideas","count":{"lines":197},"result":"ok"}
+{"t":4859795,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":5402693,"agent":"Builder","kind":"think"}
+{"t":5404221,"agent":"Builder","kind":"act","action":"run","label":"Music list","count":{"lines":103},"result":"ok"}
+{"t":5433361,"agent":"Builder","kind":"act","action":"check","label":"Invitation","count":{"lines":107},"result":"ok"}
+{"t":5457059,"agent":"Builder","kind":"act","action":"tool","label":"Invitation","count":{"lines":46},"result":"ok"}
+{"t":5467320,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":6001027,"agent":"Builder","kind":"think"}
+{"t":6004886,"agent":"Builder","kind":"act","action":"read","label":"Family notes","count":{"lines":125},"result":"ok"}
+{"t":6031782,"agent":"Builder","kind":"act","action":"look","label":"Music list","count":{"lines":12},"result":"ok"}
+{"t":6066371,"agent":"Builder","kind":"act","action":"browse","label":"Music list","count":{"lines":132},"result":"ok"}
+{"t":6097036,"agent":"Builder","kind":"say","text":"Now the photos go in the gallery."}
+{"t":6101607,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":6600000,"agent":"Builder","kind":"think"}
+{"t":6606486,"agent":"Builder","kind":"act","action":"write","label":"Family notes","count":{"lines":149},"result":"ok"}
+{"t":6613972,"agent":"Builder","kind":"act","action":"run","label":"Party photos","count":{"lines":18},"result":"ok"}
+{"t":6621940,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":7200000,"agent":"Builder","kind":"end","result":"ok"}

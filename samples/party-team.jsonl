@@ -1,6 +1,6 @@
 {"t":0,"agent":"Lead","kind":"start"}
 {"t":2000,"agent":"Lead","kind":"think"}
-{"t":5000,"agent":"Lead","kind":"act","action":"plan","result":"ok"}
+{"t":5000,"agent":"Lead","kind":"act","action":"plan","count":{"steps":5},"result":"ok"}
 {"t":9000,"agent":"Lead","kind":"milestone","result":"ok"}
 {"t":11000,"agent":"Lead","kind":"act","action":"delegate","to":"Reader","result":"ok"}
 {"t":11500,"agent":"Reader","kind":"start","parent":"Lead"}

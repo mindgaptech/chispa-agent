@@ -1,0 +1,22 @@
+{
+  "name": "chispa-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chispa Agent shows an AI agent as a friendly spark that does work.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p src/renderer/tsconfig.json",
+    "build": "npm run typecheck && tsx scripts/build.ts",
+    "test": "vitest run",
+    "start": "npm run build && tsx src/server/serve.ts",
+    "make:long-sample": "tsx scripts/make-long-sample.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

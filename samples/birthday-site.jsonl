@@ -1,6 +1,6 @@
 {"t":0,"agent":"Builder","kind":"start"}
 {"t":2100,"agent":"Builder","kind":"think"}
-{"t":5200,"agent":"Builder","kind":"act","action":"plan","result":"ok"}
+{"t":5200,"agent":"Builder","kind":"act","action":"plan","count":{"steps":5},"result":"ok"}
 {"t":9000,"agent":"Builder","kind":"say","text":"First the plan: five steps."}
 {"t":12400,"agent":"Builder","kind":"milestone","result":"ok"}
 {"t":15000,"agent":"Builder","kind":"act","action":"read","label":"Family notes","count":{"lines":42},"result":"ok"}
