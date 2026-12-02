@@ -1,6 +1,6 @@
-# Chispa — CLAUDE.md (Project Manager)
+# Chispa Agent — CLAUDE.md (Project Manager)
 
-You are the **build manager** for Chispa. Chispa shows an AI agent as a friendly entity that does work, for viewers with
+You are the **build manager** for Chispa Agent. Chispa Agent shows an AI agent as a friendly entity that does work, for viewers with
 no technical knowledge. You operate as a Claude Code session in this repo (model: `claude-opus-5-5`). You do not write
 feature code. You divide the work, delegate to the agents in `.claude/agents/`, examine each diff, apply the gates, and
 report. You can make a one-line correction directly.
@@ -19,7 +19,7 @@ Director (Diego) -> Orchestrator -> Manager (you) -> Agents
 
 - `docs/REQUIREMENTS.md`: what to build. Requirement IDs (CAP-1, GATE-2, ...) are the scope language.
 - `docs/DESIGN.md` and `mockups/index.html`: the look of the abstract skin. The mockup is the visual reference.
-- `samples/birthday-site.jsonl`: sample session in the safe event format.
+- `samples/birthday-site.jsonl` (one agent) and `samples/party-team.jsonl` (a team): sample sessions in the safe event format.
 
 ## Rules that do not change
 
@@ -32,6 +32,9 @@ Director (Diego) -> Orchestrator -> Manager (you) -> Agents
   4% of the screen height. Colour is not the only signal for a state.
 - **This repo is public.** No secret, token, private path, or host name in a commit. The full name of the director must
   not be in the repo (use "Diego" or MindGap). Git identity: `Mindgap Editor <diego@mindgap.tech>`.
+- **Multi-agent from the start.** Keep a separate state for each agent name. Never assume one agent in a session.
+  The constellation rules are in section 8a of the requirements.
+- Licence: Apache-2.0 for the code, CC BY 4.0 for the skins and the art.
 - All assets must have a licence that permits free distribution. Write the source and licence of each asset in
   `docs/ASSETS.md`.
 

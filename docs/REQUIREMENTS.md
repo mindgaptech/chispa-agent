@@ -1,15 +1,15 @@
-# Chispa: Build Requirements
+# Chispa Agent: Build Requirements
 
 | Item | Value |
 |---|---|
-| Status | Draft 1 |
+| Status | Draft 2 (adds the constellation of agents, the name Chispa Agent, and the licence) |
 | Date | 2026-12-02 |
-| Project name | Chispa (Spanish for "spark") |
+| Project name | Chispa Agent ("chispa" is Spanish for "spark"). Each agent on the screen is a chispa. |
 | Source | Blog post "The idea" and the research of 2026-11-29 and 2026-12-02 |
 
 ## 1. Purpose
 
-The product shows an AI agent as a friendly entity that does work. A person with no technical knowledge can watch a short video and understand three things:
+The product shows an AI agent as a friendly entity that does work. A team of agents shows as a constellation: one chispa for each agent. A person with no technical knowledge can watch a short video and understand three things:
 
 1. An AI agent does the work.
 2. What the agent does at this moment.
@@ -34,11 +34,12 @@ The product does not show a terminal, code, file names, or commands.
 - G4. Tool use shows as plain actions, not as technical data.
 - G5. The creator connects and records from a phone.
 - G6. The creator can change the look.
+- G7. The viewer can follow a team of agents: who gives work to whom, and which agent does what.
 
 ### 3.2 Non-goals
 
 - No control of the agent. The product only shows the agent.
-- No office or team simulation.
+- No office simulation. The constellation shows who does what. It has no desks, rooms, or characters that walk.
 - No developer dashboard (cost, tokens, diffs, traces).
 - No hosted service in version 1.
 
@@ -94,7 +95,9 @@ Each safe event is one JSON object. The gate makes a new object. The gate does n
 | Field | Type | Values |
 |---|---|---|
 | `t` | number | Milliseconds from the start of the session |
-| `agent` | string | Public role name, for example "Builder" |
+| `agent` | string | Public role name, for example "Builder". The name is unique in a session. |
+| `parent` | string | Public role name of the agent that started this agent. Only with `kind: start`. Optional. |
+| `to` | string | Public role name of the helper. Only with `action: delegate`. Optional. |
 | `kind` | string | `start`, `think`, `act`, `say`, `ask_human`, `milestone`, `verdict`, `end` |
 | `action` | string | See section 7. Only with `kind: act`. |
 | `label` | string | Public label from the label map. Optional. |
@@ -133,6 +136,19 @@ Each skin must supply all states.
 | Success | `milestone` or `verdict` with `ok` |
 | Setback | `verdict` with `fail` |
 | Done | `end` |
+
+## 8a. Constellation (more than one agent)
+
+When a session has more than one agent, the screen shows a constellation.
+
+| Rule | Description |
+|---|---|
+| One chispa for each agent | The lead agent is the largest chispa, near the centre. Each helper is a smaller chispa around it. |
+| Lines | A line joins each helper to the agent that started it (`parent`). |
+| Light on a line | When an agent gives work to a helper, a light moves along the line to the helper. When the helper ends, a light moves back. |
+| Focus | One agent is in focus at a time: the agent of the newest important event. The caption is for this agent and shows its name. The other chispas are dimmer and show only their object. |
+| Limit | A maximum of 4 chispas show with detail. More agents show as small stars with a count, for example "+2 helpers". |
+| Record of work | A helper that is done stays in the constellation with the "done" state. At the end, the picture shows the full constellation of the session. |
 
 ## 9. Requirements
 
@@ -182,7 +198,7 @@ Priority: M = must have in version 1. S = should have. L = later.
 | REN-1 | The renderer must be a web page with no install on the viewer device. | M |
 | REN-2 | The renderer must have a vertical layout (1080 x 1920) and a horizontal layout (1920 x 1080). | M |
 | REN-3 | Caption text must be a minimum of 4% of the screen height. | M |
-| REN-4 | The renderer must show a maximum of 4 agents. More agents show as a count. | M |
+| REN-4 | The renderer must show a maximum of 4 agents with detail. More agents show as a count (see section 8a). | M |
 | REN-5 | The renderer must have a transparent background mode for OBS. | S |
 | REN-6 | The renderer must operate at 60 frames per second on a mid-range phone. | S |
 | REN-7 | Colour must not be the only signal for a state. | M |
@@ -218,7 +234,22 @@ Priority: M = must have in version 1. S = should have. L = later.
 | CUS-4 | The product must include one toy skin and one humanoid skin. | L |
 | CUS-5 | The creator must be able to change the caption templates and the language. | S |
 
-### 9.8 Quality
+### 9.8 Constellation
+
+| ID | Requirement | Pri |
+|---|---|---|
+| CON-1 | Each safe event must have the public name of its agent. A `start` event of a helper must have the `parent`. | M |
+| CON-2 | The story engine and the store must keep a separate state for each agent. | M |
+| CON-3 | The renderer must show each agent as one chispa and join each helper to its parent with a line. | M |
+| CON-4 | The caption must follow one agent in focus and show its name. The limit of one caption stays (NAR-7). | M |
+| CON-5 | Delegation and the return of work must show as a light that moves along the line. | M |
+| CON-6 | The Claude Code adapter must show subagents as helpers. First find which hook and log data identify a subagent. | M |
+| CON-7 | The collector must be able to join more than one session into one constellation (for example an orchestrator and its workers in different programs). The creator writes a map from session to role name. | S |
+| CON-8 | The end of a replay must show the full constellation of the session. | S |
+| CON-9 | The creator must be able to keep the focus on one agent. | L |
+| CON-10 | The constellation must show more than one level (a helper of a helper). | L |
+
+### 9.9 Quality
 
 | ID | Requirement | Pri |
 |---|---|---|
@@ -243,14 +274,15 @@ This is a suggestion, not a requirement.
 
 | Step | Content | Result |
 |---|---|---|
-| M0 | Safe event format, a file of sample events, renderer with the abstract skin, replay | A video from sample data. Tests the look before any integration. |
+| M0 | Safe event format (with `parent` and `to`), files of sample events, renderer with the abstract skin, replay, a state for each agent | A video from sample data. Tests the look before any integration. |
 | M1 | Claude Code adapter, gate, label map, live view on the PC | A live view of a real session |
 | M2 | QR pairing, vertical layout, record with the phone | The first video for social media |
-| M3 | `narrate` MCP tool and the skill | The train of thought shows |
-| M4 | Codex adapter and the HTTP endpoint | Two agent programs |
-| M5 | Proxy for local models | Local models |
-| M6 | MP4 export and highlight cut | No screen recorder is necessary |
-| M7 | More adapters and more skins | Wide support |
+| M3 | Constellation view: lines, light on a line, focus, count; Claude Code subagents as helpers | A video of a team of agents |
+| M4 | `narrate` MCP tool and the skill | The train of thought shows |
+| M5 | Codex adapter, the HTTP endpoint, and sessions joined into one constellation (CON-7) | Two agent programs in one picture |
+| M6 | Proxy for local models | Local models |
+| M7 | MP4 export and highlight cut | No screen recorder is necessary |
+| M8 | More adapters and more skins | Wide support |
 
 ## 12. Acceptance tests
 
@@ -259,6 +291,7 @@ This is a suggestion, not a requirement.
 3. **Sixty-second test.** Replay a 2-hour session in 60 seconds. A viewer must be able to say the goal and the result.
 4. **Phone test.** A new user must get the picture on a phone in less than 5 minutes.
 5. **Agent safety test.** Stop the collector during a session. The agent must continue with no error.
+6. **Constellation test.** Show 5 seconds of a session with one lead and three helpers to a person who does not use agent tools. The person must say how many agents work and what the agent in focus does.
 
 ## 13. Risks and open items
 
@@ -268,6 +301,8 @@ This is a suggestion, not a requirement.
 | Log formats change | Session log formats are not documented. Keep each adapter small and test it against each new release. |
 | Antigravity and Cursor data access | Not examined. Do this before CAP-6. |
 | Avatar form | Test the abstract skin with real viewers before more skins are made. |
+| Constellation on a phone | Four chispas, lines, and one caption are much content for a small screen. Test with real viewers. |
+| Focus selection | Many events at the same time can make the focus jump. Set a minimum time for each focus. |
 | Progress without a plan | Some sessions have no task list. Then the screen shows only the goal and the elapsed time. |
-| Name | Chispa. Other products use this name (see the conflict check). Examine trademarks before the first release. |
-| Licence | Not decided. |
+| Name | Chispa Agent (decision 2026-12-02). "Chispa" is also a dating app of Match Group and a package name on npm and PyPI. A web check found no product with the name "Chispa Agent". Search the USPTO records (classes 9 and 42) before the first release. |
+| Licence | Decision 2026-12-02: Apache-2.0 for the code. CC BY 4.0 for the skins and the art. |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chispa Screen Mockup</title>
+<title>Chispa Agent Mockup</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -69,10 +69,12 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .stage[data-layout="wide"] .screen { grid-template-rows: auto minmax(0, 1fr); grid-template-columns: 46% minmax(0, 1fr); padding: 6cqh 5cqw; }
 .stage[data-layout="wide"] .goal { grid-column: 1 / -1; }
 .stage[data-layout="wide"] .caption { align-self: center; text-align: left; justify-content: flex-start; min-height: 0; }
-.stage[data-state="waits"] { --hue: var(--sky); --hue-2: #2F6E96; }
-.stage[data-state="setback"] { --hue: var(--magenta); --hue-2: #7A1F55; }
-.stage[data-state="success"], .stage[data-state="done"] { --hue: var(--leaf); --hue-2: #4E8A32; }
-.stage[data-state="idle"] { --hue: #9A7B52; --hue-2: #6B5334; }
+/* data-state is on each avatar. data-mood on the stage copies the state of the agent in focus, for the background. */
+.avatar { --hue: var(--amber); --hue-2: var(--ember); }
+[data-state="waits"], [data-mood="waits"] { --hue: var(--sky); --hue-2: #2F6E96; }
+[data-state="setback"], [data-mood="setback"] { --hue: var(--magenta); --hue-2: #7A1F55; }
+[data-state="success"], [data-state="done"], [data-mood="success"], [data-mood="done"] { --hue: var(--leaf); --hue-2: #4E8A32; }
+[data-state="idle"], [data-mood="idle"] { --hue: #9A7B52; --hue-2: #6B5334; }
 
 .goal { display: flex; flex-direction: column; gap: 1.6cqh; }
 .goal-text { font: 500 2.5cqh/1.25 var(--font-ui); color: var(--cream); margin: 0; text-wrap: balance; }
@@ -83,17 +85,36 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .pip.on { background: var(--cream); border-color: var(--cream); }
 .steps-n { font: 500 1.9cqh var(--font-ui); color: var(--dust); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.who { position: relative; display: grid; place-items: center; min-height: 0; }
-.avatar { position: relative; width: min(74cqw, 46cqh); aspect-ratio: 1; }
-.stage[data-layout="wide"] .avatar { width: min(40cqw, 62cqh); }
+.who { position: relative; min-height: 0; }
+.sky { position: absolute; inset: 0; }
+.avatar {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; font-size: calc(var(--s) / 20);
+  transform: translate(-50%, -50%); transition: left 0.6s, top 0.6s, width 0.6s, filter 0.4s, opacity 0.4s;
+  animation: arrive 0.5s cubic-bezier(.3, 1.5, .5, 1);
+}
+@keyframes arrive { from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } }
 .avatar svg.spark { width: 100%; height: 100%; overflow: visible; display: block; }
-.name { position: absolute; left: 50%; top: -2.5cqh; transform: translateX(-50%); font: 600 2cqh var(--font-ui);
+.name { position: absolute; left: 50%; top: -1.1em; transform: translateX(-50%); font: 600 max(1.7cqh, 0.85em) var(--font-ui);
   color: var(--dust); white-space: nowrap; }
+
+/* constellation: more than one agent */
+.sky.team .avatar { cursor: pointer; }
+.sky.team .avatar:not(.focus) { filter: saturate(0.75) brightness(0.8); }
+.sky.team .avatar.focus .name { color: var(--cream); top: -2.1em; }
+.sky.team .avatar:not(.focus) .dots { display: none; }
+.sky.team .avatar.focus::before { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 0.35cqh dashed var(--cream); opacity: 0.55; }
+.links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.links line { stroke: var(--cream); stroke-opacity: 0.3; stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.msg { position: absolute; width: 1.6cqh; height: 1.6cqh; margin: -0.8cqh; border-radius: 50%; background: var(--cream);
+  box-shadow: 0 0 2cqh 0.6cqh color-mix(in srgb, var(--amber) 70%, transparent); animation: travel 1.15s ease-in-out infinite; }
+@keyframes travel { from { left: var(--x1); top: var(--y1); opacity: 0; } 15%, 85% { opacity: 1; } to { left: var(--x2); top: var(--y2); opacity: 0; } }
+.more { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 0.8cqh;
+  font: 600 1.8cqh var(--font-ui); color: var(--dust); white-space: nowrap; }
+.more i { display: block; width: 1.3cqh; height: 1.3cqh; background: var(--amber); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 
 /* spark parts */
 .c1 { stop-color: #FFF4DA; } .c2 { stop-color: var(--hue); } .c3 { stop-color: var(--hue-2); }
 .g1 { stop-color: var(--hue); stop-opacity: 0.55; } .g2 { stop-color: var(--hue); stop-opacity: 0; }
-.star { fill: url(#bodyFill); stroke: var(--hue-2); stroke-width: 0; }
 .ring { fill: none; stroke: var(--cream); stroke-opacity: 0.14; stroke-width: 1.5; }
 .mote { fill: var(--cream); }
 .eye { fill: var(--night); }
@@ -148,19 +169,19 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .prop {
   position: absolute; right: -4%; bottom: 2%; width: 40%; aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center; color: var(--night); background: var(--cream);
-  box-shadow: 0 0 0 0.9cqh color-mix(in srgb, var(--cream) 18%, transparent), 0 2cqh 5cqh rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--cream) 18%, transparent), 0 0.9em 2.2em rgba(0, 0, 0, 0.45);
   transform: scale(0); transition: transform 0.45s cubic-bezier(.3, 1.5, .5, 1);
 }
 .prop.show { transform: scale(1); }
 .prop svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .tag { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 1.2cqh; white-space: nowrap;
   font: 600 1.9cqh var(--font-ui); color: var(--cream); }
-.dots { position: absolute; right: 4%; top: 6%; display: none; gap: 1cqh; align-items: flex-end; }
+.dots { position: absolute; right: 4%; top: 6%; display: none; gap: 0.45em; align-items: flex-end; }
 [data-state="thinks"] .dots { display: flex; }
 .dots i { display: block; border-radius: 50%; background: var(--cream); animation: dot 1.2s ease-in-out infinite; }
-.dots i:nth-child(1) { width: 1.4cqh; height: 1.4cqh; }
-.dots i:nth-child(2) { width: 2.1cqh; height: 2.1cqh; animation-delay: 0.15s; margin-bottom: 1.6cqh; }
-.dots i:nth-child(3) { width: 3cqh; height: 3cqh; animation-delay: 0.3s; margin-bottom: 3.8cqh; }
+.dots i:nth-child(1) { width: 0.6em; height: 0.6em; }
+.dots i:nth-child(2) { width: 0.9em; height: 0.9em; animation-delay: 0.15s; margin-bottom: 0.7em; }
+.dots i:nth-child(3) { width: 1.3em; height: 1.3em; animation-delay: 0.3s; margin-bottom: 1.65em; }
 @keyframes dot { 50% { opacity: 0.35; } }
 
 .caption {
@@ -171,6 +192,7 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .caption.said { font-weight: 500; font-size: 4.1cqh; }
 .stage[data-layout="wide"] .caption.said { font-size: 6.2cqh; }
 .caption span { animation: rise 0.4s ease-out; }
+.caption .by { display: block; font: 600 2.3cqh/1.6 var(--font-ui); letter-spacing: 0; color: var(--dust); }
 @keyframes rise { from { opacity: 0; transform: translateY(1cqh); } }
 .stage[data-level="0"] .caption span, .stage[data-level="0"] .tag { visibility: hidden; }
 .brand { position: absolute; right: 4cqw; bottom: 2.2cqh; font: 700 1.9cqh var(--font-show); color: var(--dust); opacity: 0.7; }
@@ -211,60 +233,31 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 
 <div class="page" id="page">
   <div class="stage-col">
-    <div class="stage" id="stage" data-state="acts" data-layout="tall" data-level="1" role="img" aria-label="Recording screen">
+    <div class="stage" id="stage" data-mood="acts" data-layout="tall" data-level="1" role="img" aria-label="Recording screen">
      <div class="screen">
       <div class="goal">
         <p class="goal-text"><span>Goal:</span> make a birthday website for Ana</p>
         <div class="steps"><div class="pips" id="pips"></div><span class="steps-n" id="stepsN"></span></div>
       </div>
 
-      <div class="who">
-        <div class="avatar">
-          <svg class="spark" viewBox="-160 -160 320 320" aria-hidden="true">
-            <defs>
-              <radialGradient id="bodyFill" cx="42%" cy="38%" r="75%"><stop class="c1" offset="0"/><stop class="c2" offset="0.55"/><stop class="c3" offset="1"/></radialGradient>
-              <radialGradient id="glowFill"><stop class="g1" offset="0"/><stop class="g2" offset="1"/></radialGradient>
-            </defs>
-            <circle r="158" fill="url(#glowFill)"/>
-            <circle class="pulse" r="100"/><circle class="pulse p2" r="100"/>
-            <g class="orbit a"><ellipse class="ring" rx="140" ry="140"/><circle class="mote" cx="140" cy="0" r="6"/><circle class="mote" cx="-99" cy="-99" r="3.5"/></g>
-            <g class="orbit b"><ellipse class="ring" rx="118" ry="118"/><circle class="mote" cx="0" cy="118" r="4.5"/></g>
-            <g class="rays">
-              <path class="ray" d="M0-132V-152M93-93l14-14M132 0h20M93 93l14 14M0 132v20M-93 93l-14 14M-132 0h-20M-93-93l-14-14"/>
-            </g>
-            <g class="body">
-              <path class="star" d="M0-106C13-44 44-13 106 0 44 13 13 44 0 106-13 44-44 13-106 0-44-13-13-44 0-106Z" stroke-linejoin="round"/>
-              <circle r="52" fill="#FFF4DA" opacity="0.18"/>
-              <g class="eyes">
-                <g class="open"><ellipse class="eye" cx="-22" cy="-4" rx="9" ry="13"/><ellipse class="eye" cx="22" cy="-4" rx="9" ry="13"/><circle class="glint" cx="-19" cy="-9" r="3"/><circle class="glint" cx="25" cy="-9" r="3"/></g>
-                <g class="happy"><path class="line" d="M-33 0q11-16 22 0M11 0q11-16 22 0"/><path class="line" d="M-10 20q10 10 20 0"/></g>
-                <g class="sleepy"><path class="line" d="M-33-2q11 8 22 0M11-2q11 8 22 0"/></g>
-                <g class="worried"><ellipse class="eye" cx="-22" cy="0" rx="7" ry="9"/><ellipse class="eye" cx="22" cy="0" rx="7" ry="9"/><path class="line" stroke-width="5" d="M-34-15l17-6M34-15l-17-6M-9 30q9-8 18 0"/></g>
-              </g>
-              <ellipse class="mouth" rx="9" ry="9"/>
-            </g>
-          </svg>
-          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="prop" id="prop"><svg aria-hidden="true"><use id="propUse" href="#i-read"/></svg><span class="tag" id="tag"></span></div>
-          <span class="name">Builder</span>
-        </div>
-      </div>
+      <div class="who"><div class="sky" id="sky"><svg class="links" id="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
 
       <p class="caption" id="caption"><span>Reads a document</span></p>
-      <span class="brand">chispa</span>
+      <span class="brand">chispa agent</span>
      </div>
     </div>
   </div>
 
   <div class="side">
-    <h1>Chispa</h1>
-    <p>This is the screen that a viewer sees. A friendly spark does the work, holds one plain object, and says one short sentence. No terminal. No code.</p>
+    <h1>Chispa Agent</h1>
+    <p>This is the screen that a viewer sees. Each agent is a friendly spark that holds one plain object. A team of agents is a constellation. No terminal. No code.</p>
 
     <div class="row">
       <button class="btn primary" id="play" type="button">Play the sample session</button>
       <button class="btn" id="rec" type="button">Record view</button>
     </div>
 
+    <div class="group"><h2>How many agents</h2><div class="chips" id="teamChips"></div></div>
     <div class="group"><h2>What the agent does</h2><div class="chips" id="stateChips"></div></div>
     <div class="group"><h2>Which object it uses</h2><div class="chips" id="actionChips"></div></div>
     <div class="group"><h2>How much text shows</h2><div class="chips" id="levelChips"></div></div>
@@ -276,8 +269,8 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var stage = $('stage'), page = $('page');
-  var TOTAL = 5;
+  var stage = $('stage'), page = $('page'), sky = $('sky');
+  var TOTAL = 5, MAX_SHOWN = 4;
 
   var ACTIONS = {
     read:      { name: 'Book',      caption: 'Reads a document',      said: 'I read the notes from the family of Ana.', label: 'Family notes' },
@@ -286,7 +279,7 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
     write:     { name: 'Pencil',    caption: 'Writes',                said: 'I write the invitation text.', label: 'Invitation' },
     run:       { name: 'Gears',     caption: 'Runs a job',            said: 'I put the page together.', label: '' },
     check:     { name: 'Checklist', caption: 'Checks the work',       said: 'I make sure that each link opens.', label: '' },
-    delegate:  { name: 'Helper',    caption: 'Asks a helper',         said: 'A helper makes the photos smaller.', label: 'Photo helper' },
+    delegate:  { name: 'Helper',    caption: 'Asks a helper',         said: 'I ask a helper to do this part.', label: '' },
     plan:      { name: 'Map',       caption: 'Makes a plan',          said: 'First the plan: five steps.', label: '' },
     tool:      { name: 'Toolbox',   caption: 'Uses a tool',           said: 'I use a tool for the colours.', label: '' }
   };
@@ -302,9 +295,24 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
   };
   var LEVELS = [['0', 'Icons only'], ['1', 'Short captions'], ['2', 'The words of the agent']];
   var LAYOUTS = [['tall', 'Phone, 9:16'], ['wide', 'Wide, 16:9']];
+  var TEAMS = [['solo', 'One agent'], ['team', 'Constellation']];
 
-  /* A sample session in the safe event format (docs/REQUIREMENTS.md, section 6). */
-  var SESSION = [
+  /* Where each spark sits: x %, y %, size. The first agent is the lead. */
+  var SLOTS = {
+    tall: {
+      solo: [[50, 50, 'min(74cqw, 46cqh)']],
+      team: [[50, 46, 'min(44cqw, 28cqh)'], [17, 14, 'min(24cqw, 15cqh)'], [83, 19, 'min(24cqw, 15cqh)'], [24, 87, 'min(24cqw, 15cqh)']],
+      more: [78, 88]
+    },
+    wide: {
+      solo: [[50, 50, 'min(40cqw, 62cqh)']],
+      team: [[50, 50, 'min(21cqw, 36cqh)'], [14, 15, 'min(11cqw, 19cqh)'], [86, 18, 'min(11cqw, 19cqh)'], [17, 86, 'min(11cqw, 19cqh)']],
+      more: [80, 88]
+    }
+  };
+
+  /* Sample sessions in the safe event format (docs/REQUIREMENTS.md, section 6). Same data as samples/*.jsonl. */
+  var SOLO_SESSION = [
     { t: 0,      agent: 'Builder', kind: 'start' },
     { t: 2100,   agent: 'Builder', kind: 'think' },
     { t: 5200,   agent: 'Builder', kind: 'act', action: 'plan', result: 'ok' },
@@ -328,9 +336,82 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
     { t: 108000, agent: 'Builder', kind: 'milestone', result: 'ok' },
     { t: 110000, agent: 'Builder', kind: 'end', result: 'ok' }
   ];
+  var TEAM_SESSION = [
+    { t: 0,      agent: 'Lead', kind: 'start' },
+    { t: 2000,   agent: 'Lead', kind: 'think' },
+    { t: 5000,   agent: 'Lead', kind: 'act', action: 'plan', result: 'ok' },
+    { t: 9000,   agent: 'Lead', kind: 'milestone', result: 'ok' },
+    { t: 11000,  agent: 'Lead', kind: 'act', action: 'delegate', to: 'Reader', result: 'ok' },
+    { t: 11500,  agent: 'Reader', kind: 'start', parent: 'Lead' },
+    { t: 13000,  agent: 'Reader', kind: 'act', action: 'read', label: 'Family notes', count: { lines: 42 }, result: 'ok' },
+    { t: 16000,  agent: 'Lead', kind: 'act', action: 'delegate', to: 'Writer', result: 'ok' },
+    { t: 16500,  agent: 'Writer', kind: 'start', parent: 'Lead' },
+    { t: 22000,  agent: 'Reader', kind: 'act', action: 'browse', result: 'ok' },
+    { t: 30000,  agent: 'Reader', kind: 'say', text: 'Ana likes sunflowers and salsa music.' },
+    { t: 33000,  agent: 'Reader', kind: 'end', result: 'ok' },
+    { t: 34000,  agent: 'Lead', kind: 'milestone', result: 'ok' },
+    { t: 36000,  agent: 'Writer', kind: 'act', action: 'write', label: 'Invitation', count: { lines: 118 }, result: 'ok' },
+    { t: 50000,  agent: 'Lead', kind: 'act', action: 'delegate', to: 'Checker', result: 'ok' },
+    { t: 50500,  agent: 'Checker', kind: 'start', parent: 'Lead' },
+    { t: 52000,  agent: 'Checker', kind: 'act', action: 'check', result: 'fail' },
+    { t: 55000,  agent: 'Checker', kind: 'verdict', result: 'fail' },
+    { t: 57000,  agent: 'Writer', kind: 'act', action: 'write', label: 'Invitation', count: { lines: 6 }, result: 'ok' },
+    { t: 64000,  agent: 'Checker', kind: 'act', action: 'check', result: 'ok' },
+    { t: 66000,  agent: 'Checker', kind: 'verdict', result: 'ok' },
+    { t: 67000,  agent: 'Lead', kind: 'milestone', result: 'ok' },
+    { t: 68000,  agent: 'Lead', kind: 'act', action: 'delegate', to: 'Photo helper 1', result: 'ok' },
+    { t: 68500,  agent: 'Photo helper 1', kind: 'start', parent: 'Lead' },
+    { t: 69000,  agent: 'Photo helper 2', kind: 'start', parent: 'Lead' },
+    { t: 80000,  agent: 'Writer', kind: 'end', result: 'ok' },
+    { t: 82000,  agent: 'Checker', kind: 'end', result: 'ok' },
+    { t: 85000,  agent: 'Photo helper 1', kind: 'end', result: 'ok' },
+    { t: 86000,  agent: 'Photo helper 2', kind: 'end', result: 'ok' },
+    { t: 87000,  agent: 'Lead', kind: 'milestone', result: 'ok' },
+    { t: 88000,  agent: 'Lead', kind: 'ask_human' },
+    { t: 95000,  agent: 'Lead', kind: 'act', action: 'run', result: 'ok' },
+    { t: 100000, agent: 'Lead', kind: 'milestone', result: 'ok' },
+    { t: 102000, agent: 'Lead', kind: 'end', result: 'ok' }
+  ];
 
-  var view = { state: 'acts', action: 'read', level: '1', layout: 'tall', step: 2, said: '', label: 'Family notes', evt: SESSION[5] };
-  var timer = null;
+  function agent(name, state, action, label, parent) { return { name: name, state: state, action: action || 'read', label: label || '', said: '', parent: parent || '' }; }
+  function soloScene() { return { agents: [agent('Builder', 'acts', 'read', 'Family notes')], focus: 0, more: 0, step: 2, pulse: null, evt: SOLO_SESSION[5] }; }
+  function teamScene() {
+    return { agents: [agent('Lead', 'thinks'), agent('Reader', 'acts', 'read', 'Family notes', 'Lead'), agent('Writer', 'acts', 'write', 'Invitation', 'Lead'), agent('Checker', 'done', '', '', 'Lead')],
+      focus: 2, more: 2, step: 3, pulse: { name: 'Writer', back: false }, evt: TEAM_SESSION[13] };
+  }
+
+  var view = { team: 'solo', level: '1', layout: 'tall' };
+  var scene = soloScene();
+  var els = {}, uid = 0, timer = null;
+
+  function sparkSVG(n) {
+    return '<svg class="spark" viewBox="-160 -160 320 320" aria-hidden="true"><defs>' +
+      '<radialGradient id="bodyFill' + n + '" cx="42%" cy="38%" r="75%"><stop class="c1" offset="0"/><stop class="c2" offset="0.55"/><stop class="c3" offset="1"/></radialGradient>' +
+      '<radialGradient id="glowFill' + n + '"><stop class="g1" offset="0"/><stop class="g2" offset="1"/></radialGradient></defs>' +
+      '<circle r="158" fill="url(#glowFill' + n + ')"/><circle class="pulse" r="100"/><circle class="pulse p2" r="100"/>' +
+      '<g class="orbit a"><ellipse class="ring" rx="140" ry="140"/><circle class="mote" cx="140" cy="0" r="6"/><circle class="mote" cx="-99" cy="-99" r="3.5"/></g>' +
+      '<g class="orbit b"><ellipse class="ring" rx="118" ry="118"/><circle class="mote" cx="0" cy="118" r="4.5"/></g>' +
+      '<g class="rays"><path class="ray" d="M0-132V-152M93-93l14-14M132 0h20M93 93l14 14M0 132v20M-93 93l-14 14M-132 0h-20M-93-93l-14-14"/></g>' +
+      '<g class="body"><path fill="url(#bodyFill' + n + ')" d="M0-106C13-44 44-13 106 0 44 13 13 44 0 106-13 44-44 13-106 0-44-13-13-44 0-106Z"/>' +
+      '<circle r="52" fill="#FFF4DA" opacity="0.18"/><g class="eyes">' +
+      '<g class="open"><ellipse class="eye" cx="-22" cy="-4" rx="9" ry="13"/><ellipse class="eye" cx="22" cy="-4" rx="9" ry="13"/><circle class="glint" cx="-19" cy="-9" r="3"/><circle class="glint" cx="25" cy="-9" r="3"/></g>' +
+      '<g class="happy"><path class="line" d="M-33 0q11-16 22 0M11 0q11-16 22 0"/><path class="line" d="M-10 20q10 10 20 0"/></g>' +
+      '<g class="sleepy"><path class="line" d="M-33-2q11 8 22 0M11-2q11 8 22 0"/></g>' +
+      '<g class="worried"><ellipse class="eye" cx="-22" cy="0" rx="7" ry="9"/><ellipse class="eye" cx="22" cy="0" rx="7" ry="9"/><path class="line" stroke-width="5" d="M-34-15l17-6M34-15l-17-6M-9 30q9-8 18 0"/></g>' +
+      '</g><ellipse class="mouth" rx="9" ry="9"/></g></svg>' +
+      '<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>' +
+      '<div class="prop"><svg aria-hidden="true"><use href="#i-read"/></svg><span class="tag"></span></div><span class="name"></span>';
+  }
+  function avatarEl(a) {
+    var el = document.createElement('div');
+    el.className = 'avatar'; el.innerHTML = sparkSVG(++uid);
+    el.addEventListener('click', function () {
+      if (page.classList.contains('rec') || scene.agents.length < 2) return;
+      stop(); scene.focus = scene.agents.indexOf(a); scene.pulse = null; scene.evt = manualEvent(); render();
+    });
+    sky.appendChild(el);
+    return el;
+  }
 
   function chips(host, items, key) {
     items.forEach(function (it) {
@@ -341,17 +422,16 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
     });
   }
   function pick(key, v) {
-    view[key] = v;
-    if (key === 'action') { view.state = 'acts'; view.label = ACTIONS[v].label; }
-    if (key === 'state' || key === 'action') {
-      view.said = '';
-      view.evt = manualEvent();
-    }
+    var f = scene.agents[scene.focus];
+    if (key === 'team') { view.team = v; scene = v === 'team' ? teamScene() : soloScene(); }
+    else if (key === 'state') { f.state = v; f.said = ''; scene.pulse = null; scene.evt = manualEvent(); }
+    else if (key === 'action') { f.state = 'acts'; f.action = v; f.label = ACTIONS[v].label; f.said = ''; scene.pulse = null; scene.evt = manualEvent(); }
+    else view[key] = v;
     render();
   }
   function manualEvent() {
-    var s = view.state, e = { t: 15000, agent: 'Builder' };
-    if (s === 'acts') { e.kind = 'act'; e.action = view.action; if (view.label) e.label = view.label; e.result = 'ok'; }
+    var f = scene.agents[scene.focus], s = f.state, e = { t: 15000, agent: f.name };
+    if (s === 'acts') { e.kind = 'act'; e.action = f.action; if (f.label) e.label = f.label; e.result = 'ok'; }
     else if (s === 'thinks') e.kind = 'think';
     else if (s === 'speaks') { e.kind = 'say'; e.text = STATES.speaks.caption; }
     else if (s === 'waits') e.kind = 'ask_human';
@@ -363,58 +443,114 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
   }
 
   function render() {
-    stage.dataset.state = view.state; stage.dataset.layout = view.layout; stage.dataset.level = view.level;
+    var team = scene.agents.length > 1, f = scene.agents[scene.focus];
+    var slots = SLOTS[view.layout][team ? 'team' : 'solo'];
+    stage.dataset.layout = view.layout; stage.dataset.level = view.level; stage.dataset.mood = f.state;
+    sky.classList.toggle('team', team);
 
-    var icon = view.state === 'acts' ? view.action : STATES[view.state].icon;
-    var prop = $('prop');
-    if (icon) { $('propUse').setAttribute('href', '#i-' + icon); prop.classList.add('show'); } else prop.classList.remove('show');
-    $('tag').textContent = view.state === 'acts' ? (view.label || '') : '';
+    var seen = {}, pos = {};
+    scene.agents.forEach(function (a, i) {
+      var el = els[a.name] || (els[a.name] = avatarEl(a)), sl = slots[i];
+      seen[a.name] = true; pos[a.name] = sl;
+      el.style.setProperty('--x', sl[0] + '%'); el.style.setProperty('--y', sl[1] + '%'); el.style.setProperty('--s', sl[2]);
+      el.dataset.state = a.state;
+      el.classList.toggle('focus', team && i === scene.focus);
+      var icon = a.state === 'acts' ? a.action : STATES[a.state].icon, prop = el.querySelector('.prop');
+      if (icon) { prop.querySelector('use').setAttribute('href', '#i-' + icon); prop.classList.add('show'); } else prop.classList.remove('show');
+      el.querySelector('.tag').textContent = (a.state === 'acts' && (!team || i === scene.focus)) ? a.label : '';
+      el.querySelector('.name').textContent = a.name;
+    });
+    Object.keys(els).forEach(function (n) { if (!seen[n]) { els[n].remove(); delete els[n]; } });
+
+    /* lines from each helper to the agent that started it, and the light that moves on a line */
+    var lines = '';
+    scene.agents.forEach(function (a) {
+      var p = pos[a.parent], c = pos[a.name];
+      if (p) lines += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + c[0] + '" y2="' + c[1] + '"/>';
+    });
+    $('links').innerHTML = lines;
+    var old = sky.querySelector('.msg'); if (old) old.remove();
+    if (scene.pulse && pos[scene.pulse.name]) {
+      var child = pos[scene.pulse.name], par = pos[scene.agents.filter(function (a) { return a.name === scene.pulse.name; })[0].parent];
+      if (par) {
+        var from = scene.pulse.back ? child : par, to = scene.pulse.back ? par : child, m = document.createElement('div');
+        m.className = 'msg';
+        m.style.setProperty('--x1', from[0] + '%'); m.style.setProperty('--y1', from[1] + '%');
+        m.style.setProperty('--x2', to[0] + '%'); m.style.setProperty('--y2', to[1] + '%');
+        sky.appendChild(m);
+      }
+    }
+    var more = sky.querySelector('.more'); if (more) more.remove();
+    if (scene.more > 0) {
+      more = document.createElement('div'); more.className = 'more';
+      var mp = SLOTS[view.layout].more; more.style.setProperty('--x', mp[0] + '%'); more.style.setProperty('--y', mp[1] + '%');
+      for (var k = 0; k < Math.min(scene.more, 3); k++) more.appendChild(document.createElement('i'));
+      more.appendChild(document.createTextNode('+' + scene.more + (scene.more === 1 ? ' helper' : ' helpers')));
+      sky.appendChild(more);
+    }
 
     var text, said = false;
-    if (view.state === 'acts') {
-      if (view.level === '2') { text = ACTIONS[view.action].said; said = true; } else text = ACTIONS[view.action].caption;
-    } else if (view.state === 'speaks') { text = view.said || STATES.speaks.caption; said = true; }
-    else text = STATES[view.state].caption;
-    var cap = $('caption');
+    if (f.state === 'acts') {
+      if (view.level === '2') { text = ACTIONS[f.action].said; said = true; } else text = ACTIONS[f.action].caption;
+    } else if (f.state === 'speaks') { text = f.said || STATES.speaks.caption; said = true; }
+    else if (f.state === 'done' && f.parent) text = 'Gives the work back';
+    else text = STATES[f.state].caption;
+    var cap = $('caption'), key = (team ? f.name + '|' : '') + text;
     cap.classList.toggle('said', said);
-    if (cap.textContent !== text) { cap.innerHTML = ''; var s = document.createElement('span'); s.textContent = text; cap.appendChild(s); }
+    if (cap.dataset.key !== key) {
+      cap.dataset.key = key; cap.innerHTML = '';
+      var s = document.createElement('span');
+      if (team) { var by = document.createElement('b'); by.className = 'by'; by.textContent = f.name; s.appendChild(by); }
+      s.appendChild(document.createTextNode(text)); cap.appendChild(s);
+    }
 
-    var step = view.state === 'done' ? TOTAL : view.step;
+    var step = (scene.agents[0].state === 'done') ? TOTAL : scene.step;
     var pips = $('pips'); pips.innerHTML = '';
     for (var i = 0; i < TOTAL; i++) { var p = document.createElement('div'); p.className = 'pip' + (i < step ? ' on' : ''); pips.appendChild(p); }
     $('stepsN').textContent = 'Step ' + Math.min(step + 1, TOTAL) + ' of ' + TOTAL;
 
-    $('evt').textContent = view.evt ? JSON.stringify(view.evt) : 'No event for 10 seconds.';
-    mark('stateChips', view.state); mark('actionChips', view.state === 'acts' ? view.action : null);
+    $('evt').textContent = scene.evt ? JSON.stringify(scene.evt) : 'No event for 10 seconds.';
+    mark('teamChips', view.team); mark('stateChips', f.state); mark('actionChips', f.state === 'acts' ? f.action : null);
     mark('levelChips', view.level); mark('layoutChips', view.layout);
   }
   function mark(host, v) {
     Array.prototype.forEach.call($(host).children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
   }
 
-  /* playback: each event shows for a fixed beat, so idle time is compressed */
+  /* playback: each event shows for a fixed beat, so idle time is compressed. Returns false if the event shows nothing new. */
   function show(e) {
-    view.evt = e; view.said = ''; view.label = '';
-    if (e.kind === 'start' || e.kind === 'think') view.state = 'thinks';
-    else if (e.kind === 'act') { view.state = 'acts'; view.action = e.action; view.label = e.label || ''; }
-    else if (e.kind === 'say') { if (view.level === '2') { view.state = 'speaks'; view.said = e.text; } else view.state = 'thinks'; }
-    else if (e.kind === 'ask_human') view.state = 'waits';
-    else if (e.kind === 'milestone') { view.state = 'success'; view.step = Math.min(view.step + 1, TOTAL); }
-    else if (e.kind === 'verdict') view.state = e.result === 'fail' ? 'setback' : 'success';
-    else if (e.kind === 'end') view.state = 'done';
+    var a = scene.agents.filter(function (x) { return x.name === e.agent; })[0];
+    if (!a) {
+      if (e.kind !== 'start') return false;
+      if (scene.agents.length >= MAX_SHOWN) { scene.more++; scene.evt = e; render(); return true; }
+      a = agent(e.agent, 'thinks', '', '', e.parent); scene.agents.push(a);
+    }
+    scene.evt = e; scene.focus = scene.agents.indexOf(a); scene.pulse = null; a.said = ''; a.label = '';
+    if (e.kind === 'start') { a.state = 'thinks'; if (a.parent) scene.pulse = { name: a.name, back: false }; }
+    else if (e.kind === 'think') a.state = 'thinks';
+    else if (e.kind === 'act') { a.state = 'acts'; a.action = e.action; a.label = e.label || e.to || ''; }
+    else if (e.kind === 'say') { if (view.level === '2') { a.state = 'speaks'; a.said = e.text; } else a.state = 'thinks'; }
+    else if (e.kind === 'ask_human') a.state = 'waits';
+    else if (e.kind === 'milestone') { a.state = 'success'; scene.step = Math.min(scene.step + 1, TOTAL); }
+    else if (e.kind === 'verdict') a.state = e.result === 'fail' ? 'setback' : 'success';
+    else if (e.kind === 'end') { a.state = 'done'; if (a.parent) scene.pulse = { name: a.name, back: true }; }
     render();
+    return true;
   }
   function play() {
-    stop(); view.step = 0; var i = 0;
+    stop();
+    var session = view.team === 'team' ? TEAM_SESSION : SOLO_SESSION, i = 0;
+    scene = { agents: [agent(session[0].agent, 'thinks')], focus: 0, more: 0, step: 0, pulse: null, evt: session[0] };
     $('play').textContent = 'Stop';
     (function next() {
-      if (i >= SESSION.length) { stop(); return; }
-      show(SESSION[i++]);
-      timer = setTimeout(next, 2300);
+      if (i >= session.length) { stop(); return; }
+      var shown = show(session[i++]);
+      timer = setTimeout(next, shown ? 2300 : 0);
     })();
   }
   function stop() { if (timer) clearTimeout(timer); timer = null; $('play').textContent = 'Play the sample session'; }
 
+  chips('teamChips', TEAMS, 'team');
   chips('stateChips', Object.keys(STATES).map(function (k) { return [k, STATES[k].name]; }), 'state');
   chips('actionChips', Object.keys(ACTIONS).map(function (k) { return [k, ACTIONS[k].name]; }), 'action');
   chips('levelChips', LEVELS, 'level');
@@ -424,11 +560,16 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
   stage.addEventListener('click', function () { page.classList.remove('rec'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') page.classList.remove('rec'); });
 
-  /* #state-action in the address selects a still picture, for example #acts-write or #success */
+  /* Words in the address select a still picture, for example #acts-write-rec, #team-wide-rec, #success */
   var h = (location.hash || '').slice(1).split('-');
-  if (STATES[h[0]]) { view.state = h[0]; if (ACTIONS[h[1]]) { view.action = h[1]; view.label = ACTIONS[h[1]].label; } view.evt = manualEvent(); }
+  if (h.indexOf('team') > -1) { view.team = 'team'; scene = teamScene(); }
   if (h.indexOf('wide') > -1) view.layout = 'wide';
   if (h.indexOf('rec') > -1) page.classList.add('rec');
+  h.forEach(function (w) {
+    var f = scene.agents[scene.focus];
+    if (STATES[w]) { f.state = w; scene.pulse = null; scene.evt = manualEvent(); }
+    else if (ACTIONS[w]) { f.action = w; f.label = ACTIONS[w].label; scene.evt = manualEvent(); }
+  });
   render();
 })();
 </script>

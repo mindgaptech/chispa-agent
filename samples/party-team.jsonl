@@ -1,0 +1,34 @@
+{"t":0,"agent":"Lead","kind":"start"}
+{"t":2000,"agent":"Lead","kind":"think"}
+{"t":5000,"agent":"Lead","kind":"act","action":"plan","result":"ok"}
+{"t":9000,"agent":"Lead","kind":"milestone","result":"ok"}
+{"t":11000,"agent":"Lead","kind":"act","action":"delegate","to":"Reader","result":"ok"}
+{"t":11500,"agent":"Reader","kind":"start","parent":"Lead"}
+{"t":13000,"agent":"Reader","kind":"act","action":"read","label":"Family notes","count":{"lines":42},"result":"ok"}
+{"t":16000,"agent":"Lead","kind":"act","action":"delegate","to":"Writer","result":"ok"}
+{"t":16500,"agent":"Writer","kind":"start","parent":"Lead"}
+{"t":22000,"agent":"Reader","kind":"act","action":"browse","result":"ok"}
+{"t":30000,"agent":"Reader","kind":"say","text":"Ana likes sunflowers and salsa music."}
+{"t":33000,"agent":"Reader","kind":"end","result":"ok"}
+{"t":34000,"agent":"Lead","kind":"milestone","result":"ok"}
+{"t":36000,"agent":"Writer","kind":"act","action":"write","label":"Invitation","count":{"lines":118},"result":"ok"}
+{"t":50000,"agent":"Lead","kind":"act","action":"delegate","to":"Checker","result":"ok"}
+{"t":50500,"agent":"Checker","kind":"start","parent":"Lead"}
+{"t":52000,"agent":"Checker","kind":"act","action":"check","result":"fail"}
+{"t":55000,"agent":"Checker","kind":"verdict","result":"fail"}
+{"t":57000,"agent":"Writer","kind":"act","action":"write","label":"Invitation","count":{"lines":6},"result":"ok"}
+{"t":64000,"agent":"Checker","kind":"act","action":"check","result":"ok"}
+{"t":66000,"agent":"Checker","kind":"verdict","result":"ok"}
+{"t":67000,"agent":"Lead","kind":"milestone","result":"ok"}
+{"t":68000,"agent":"Lead","kind":"act","action":"delegate","to":"Photo helper 1","result":"ok"}
+{"t":68500,"agent":"Photo helper 1","kind":"start","parent":"Lead"}
+{"t":69000,"agent":"Photo helper 2","kind":"start","parent":"Lead"}
+{"t":80000,"agent":"Writer","kind":"end","result":"ok"}
+{"t":82000,"agent":"Checker","kind":"end","result":"ok"}
+{"t":85000,"agent":"Photo helper 1","kind":"end","result":"ok"}
+{"t":86000,"agent":"Photo helper 2","kind":"end","result":"ok"}
+{"t":87000,"agent":"Lead","kind":"milestone","result":"ok"}
+{"t":88000,"agent":"Lead","kind":"ask_human"}
+{"t":95000,"agent":"Lead","kind":"act","action":"run","result":"ok"}
+{"t":100000,"agent":"Lead","kind":"milestone","result":"ok"}
+{"t":102000,"agent":"Lead","kind":"end","result":"ok"}
