@@ -1,0 +1,22 @@
+{"t":0,"agent":"Builder","kind":"start"}
+{"t":2100,"agent":"Builder","kind":"think"}
+{"t":5200,"agent":"Builder","kind":"act","action":"plan","result":"ok"}
+{"t":9000,"agent":"Builder","kind":"say","text":"First the plan: five steps."}
+{"t":12400,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":15000,"agent":"Builder","kind":"act","action":"read","label":"Family notes","count":{"lines":42},"result":"ok"}
+{"t":21000,"agent":"Builder","kind":"act","action":"browse","result":"ok"}
+{"t":30500,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":33000,"agent":"Builder","kind":"say","text":"The page will be warm and simple."}
+{"t":36000,"agent":"Builder","kind":"act","action":"write","label":"Invitation","count":{"lines":118},"result":"ok"}
+{"t":52000,"agent":"Builder","kind":"act","action":"check","result":"fail"}
+{"t":56000,"agent":"Builder","kind":"verdict","result":"fail"}
+{"t":59000,"agent":"Builder","kind":"think"}
+{"t":63000,"agent":"Builder","kind":"act","action":"write","label":"Invitation","count":{"lines":6},"result":"ok"}
+{"t":70000,"agent":"Builder","kind":"act","action":"check","result":"ok"}
+{"t":74000,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":76000,"agent":"Builder","kind":"act","action":"delegate","label":"Photo helper","result":"ok"}
+{"t":90000,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":92000,"agent":"Builder","kind":"ask_human"}
+{"t":101000,"agent":"Builder","kind":"act","action":"run","result":"ok"}
+{"t":108000,"agent":"Builder","kind":"milestone","result":"ok"}
+{"t":110000,"agent":"Builder","kind":"end","result":"ok"}
